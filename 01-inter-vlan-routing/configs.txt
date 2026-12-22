@@ -1,0 +1,450 @@
+! ===== Router1 =====
+!
+version 12.4
+no service timestamps log datetime msec
+no service timestamps debug datetime msec
+no service password-encryption
+!
+hostname R1
+!
+enable password cisco
+!
+no ip cef
+no ipv6 cef
+!
+no ip domain-lookup
+!
+spanning-tree mode pvst
+!
+interface FastEthernet0/0
+ description server interface
+ ip address 172.17.50.1 255.255.255.0
+ duplex auto
+ speed auto
+!
+interface FastEthernet0/1
+ no ip address
+ duplex auto
+ speed auto
+!
+interface FastEthernet0/1.1
+ encapsulation dot1Q 1
+ ip address 172.17.1.1 255.255.255.0
+!
+interface FastEthernet0/1.10
+ encapsulation dot1Q 10
+ ip address 172.17.10.1 255.255.255.0
+!
+interface FastEthernet0/1.20
+ encapsulation dot1Q 20
+ ip address 172.17.20.1 255.255.255.0
+!
+interface FastEthernet0/1.30
+ encapsulation dot1Q 30
+ ip address 172.17.30.1 255.255.255.0
+!
+interface FastEthernet0/1.99
+ encapsulation dot1Q 99 native
+ ip address 172.17.99.1 255.255.255.0
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+ip classless
+!
+ip flow-export version 9
+!
+line con 0
+ password cisco
+ login
+!
+line aux 0
+!
+line vty 0 4
+ password cisco
+ login
+!
+end
+
+! ===== Switch1 =====
+!
+version 15.0
+no service timestamps log datetime msec
+no service timestamps debug datetime msec
+no service password-encryption
+!
+hostname S1
+!
+enable secret 5 $1$mERr$9cTjUIEqNGurQiFU.ZeCi1
+!
+no ip domain-lookup
+!
+spanning-tree mode pvst
+spanning-tree extend system-id
+!
+interface FastEthernet0/1
+ switchport trunk native vlan 99
+ switchport mode trunk
+!
+interface FastEthernet0/2
+ switchport trunk native vlan 99
+ switchport mode trunk
+!
+interface FastEthernet0/3
+ switchport trunk native vlan 99
+ switchport mode trunk
+!
+interface FastEthernet0/4
+ switchport trunk native vlan 99
+ switchport mode trunk
+!
+interface FastEthernet0/5
+ switchport trunk native vlan 99
+ switchport mode trunk
+!
+interface FastEthernet0/6
+ shutdown
+!
+interface FastEthernet0/7
+ shutdown
+!
+interface FastEthernet0/8
+ shutdown
+!
+interface FastEthernet0/9
+ shutdown
+!
+interface FastEthernet0/10
+ shutdown
+!
+interface FastEthernet0/11
+ shutdown
+!
+interface FastEthernet0/12
+ shutdown
+!
+interface FastEthernet0/13
+ shutdown
+!
+interface FastEthernet0/14
+ shutdown
+!
+interface FastEthernet0/15
+ shutdown
+!
+interface FastEthernet0/16
+ shutdown
+!
+interface FastEthernet0/17
+ shutdown
+!
+interface FastEthernet0/18
+ shutdown
+!
+interface FastEthernet0/19
+ shutdown
+!
+interface FastEthernet0/20
+ shutdown
+!
+interface FastEthernet0/21
+ shutdown
+!
+interface FastEthernet0/22
+ shutdown
+!
+interface FastEthernet0/23
+ shutdown
+!
+interface FastEthernet0/24
+ shutdown
+!
+interface GigabitEthernet0/1
+ shutdown
+!
+interface GigabitEthernet0/2
+ shutdown
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+interface Vlan99
+ ip address 172.17.99.11 255.255.255.0
+!
+ip default-gateway 172.17.99.1
+!
+line con 0
+ password cisco
+ login
+!
+line vty 0 4
+ password cisco
+ login
+line vty 5 15
+ password cisco
+ login
+!
+end
+
+! ===== Switch2 =====
+!
+version 15.0
+no service timestamps log datetime msec
+no service timestamps debug datetime msec
+no service password-encryption
+!
+hostname S2
+!
+enable secret 5 $1$mERr$9cTjUIEqNGurQiFU.ZeCi1
+!
+no ip domain-lookup
+!
+spanning-tree mode pvst
+spanning-tree extend system-id
+!
+interface FastEthernet0/1
+ switchport trunk native vlan 99
+ switchport mode trunk
+!
+interface FastEthernet0/2
+ switchport trunk native vlan 99
+ switchport mode trunk
+!
+interface FastEthernet0/3
+ switchport trunk native vlan 99
+ switchport mode trunk
+!
+interface FastEthernet0/4
+ switchport trunk native vlan 99
+ switchport mode trunk
+!
+interface FastEthernet0/5
+ switchport trunk native vlan 99
+ switchport mode trunk
+!
+interface FastEthernet0/6
+ switchport access vlan 30
+ switchport mode access
+!
+interface FastEthernet0/7
+ switchport access vlan 30
+ shutdown
+!
+interface FastEthernet0/8
+ switchport access vlan 30
+ shutdown
+!
+interface FastEthernet0/9
+ switchport access vlan 30
+ shutdown
+!
+interface FastEthernet0/10
+ switchport access vlan 30
+ shutdown
+!
+interface FastEthernet0/11
+ switchport access vlan 10
+ switchport mode access
+!
+interface FastEthernet0/12
+ switchport access vlan 10
+ shutdown
+!
+interface FastEthernet0/13
+ switchport access vlan 10
+ shutdown
+!
+interface FastEthernet0/14
+ switchport access vlan 10
+ shutdown
+!
+interface FastEthernet0/15
+ switchport access vlan 10
+ shutdown
+!
+interface FastEthernet0/16
+ switchport access vlan 10
+ shutdown
+!
+interface FastEthernet0/17
+ switchport access vlan 10
+ shutdown
+!
+interface FastEthernet0/18
+ switchport access vlan 20
+ switchport mode access
+!
+interface FastEthernet0/19
+ switchport access vlan 20
+ shutdown
+!
+interface FastEthernet0/20
+ switchport access vlan 20
+ shutdown
+!
+interface FastEthernet0/21
+ switchport access vlan 20
+ shutdown
+!
+interface FastEthernet0/22
+ switchport access vlan 20
+ shutdown
+!
+interface FastEthernet0/23
+ switchport access vlan 20
+ shutdown
+!
+interface FastEthernet0/24
+ switchport access vlan 20
+ shutdown
+!
+interface GigabitEthernet0/1
+ shutdown
+!
+interface GigabitEthernet0/2
+ shutdown
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+interface Vlan99
+ ip address 172.17.99.12 255.255.255.0
+!
+ip default-gateway 172.17.99.1
+!
+line con 0
+ password cisco
+ login
+!
+line vty 0 4
+ password cisco
+ login
+line vty 5 15
+ password cisco
+ login
+!
+end
+
+! ===== Switch3 =====
+!
+version 15.0
+no service timestamps log datetime msec
+no service timestamps debug datetime msec
+no service password-encryption
+!
+hostname S3
+!
+enable secret 5 $1$mERr$9cTjUIEqNGurQiFU.ZeCi1
+!
+no ip domain-lookup
+!
+spanning-tree mode pvst
+spanning-tree extend system-id
+!
+interface FastEthernet0/1
+ switchport trunk native vlan 99
+ switchport mode trunk
+!
+interface FastEthernet0/2
+ switchport trunk native vlan 99
+ switchport mode trunk
+!
+interface FastEthernet0/3
+ switchport trunk native vlan 99
+ switchport mode trunk
+!
+interface FastEthernet0/4
+ switchport trunk native vlan 99
+ switchport mode trunk
+!
+interface FastEthernet0/5
+ switchport trunk native vlan 99
+ switchport mode trunk
+!
+interface FastEthernet0/6
+ shutdown
+!
+interface FastEthernet0/7
+ shutdown
+!
+interface FastEthernet0/8
+ shutdown
+!
+interface FastEthernet0/9
+ shutdown
+!
+interface FastEthernet0/10
+ shutdown
+!
+interface FastEthernet0/11
+ shutdown
+!
+interface FastEthernet0/12
+ shutdown
+!
+interface FastEthernet0/13
+ shutdown
+!
+interface FastEthernet0/14
+ shutdown
+!
+interface FastEthernet0/15
+ shutdown
+!
+interface FastEthernet0/16
+ shutdown
+!
+interface FastEthernet0/17
+ shutdown
+!
+interface FastEthernet0/18
+ shutdown
+!
+interface FastEthernet0/19
+ shutdown
+!
+interface FastEthernet0/20
+ shutdown
+!
+interface FastEthernet0/21
+ shutdown
+!
+interface FastEthernet0/22
+ shutdown
+!
+interface FastEthernet0/23
+ shutdown
+!
+interface FastEthernet0/24
+ shutdown
+!
+interface GigabitEthernet0/1
+ shutdown
+!
+interface GigabitEthernet0/2
+ shutdown
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+interface Vlan99
+ ip address 172.17.99.13 255.255.255.0
+!
+ip default-gateway 172.17.99.1
+!
+line con 0
+ password cisco
+ login
+!
+line vty 0 4
+ password cisco
+ login
+line vty 5 15
+ password cisco
+ login
+!
+end
